@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DynamoDB Data Viewer</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .error { color: red; padding: 10px; background: #ffe6e6; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .refresh-btn { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dữ liệu từ DynamoDB</h1>
+        
+        <button class="refresh-btn" onclick="location.reload()">Làm mới</button>
+        
+        <% if (typeof error !== 'undefined') { %>
+            <div class="error">Lỗi: <%= error %></div>
+        <% } %>
+        
+        <% if (data && data.length > 0) { %>
+            <table>
+                <thead>
+                    <tr>
+                        <% Object.keys(data[0]).forEach(key => { %>
+                            <th><%= key %></th>
+                        <% }); %>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data.forEach(item => { %>
+                        <tr>
+                            <% Object.values(item).forEach(value => { %>
+                                <td><%= typeof value === 'object' ? JSON.stringify(value) : value %></td>
+                            <% }); %>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } else { %>
+            <p>Không có dữ liệu hoặc chưa cấu hình kết nối DynamoDB.</p>
+        <% } %>
+    </div>
+</body>
+</html>
